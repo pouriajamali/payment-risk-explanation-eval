@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="450" viewBox="0 0 680 450" role="img" aria-labelledby="title desc">
+  <title id="title">Planned payment risk explanation evaluation</title>
+  <desc id="desc">A beneficiary with no prior record and a previously seen device are the evidence for both a reason-code template and an optional AI explainer. An independent evaluator checks each explanation.</desc>
+  <rect x="1" y="1" width="678" height="448" rx="24" fill="#101B29" stroke="#536A82" stroke-width="2"/>
+  <g font-family="system-ui, 'Segoe UI', sans-serif">
+    <rect x="28" y="24" width="112" height="34" rx="7" fill="#F9D993"/>
+    <text x="84" y="48" text-anchor="middle" font-size="22" font-weight="700" fill="#35290C">Planned</text>
+    <text x="154" y="49" font-size="30" font-weight="700" fill="#F4F8FF">Conflicting payment signals</text>
+
+    <g fill="none" stroke="#99B6CD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M180 153v14h320v-14M340 167v15m-6-6 6 6 6-6"/>
+      <path d="M340 237v13H180v13m-6-6 6 6 6-6M340 250h160v13m-6-6 6 6 6-6"/>
+      <path d="M180 332v15h320v-15M340 347v16m-6-6 6 6 6-6"/>
+    </g>
+    <g fill="#203349" stroke="#58728C" stroke-width="1.5">
+      <rect x="28" y="76" width="304" height="77" rx="12"/>
+      <rect x="348" y="76" width="304" height="77" rx="12"/>
+      <rect x="28" y="269" width="304" height="63" rx="12"/>
+      <rect x="348" y="269" width="304" height="63" rx="12"/>
+    </g>
+    <rect x="28" y="187" width="624" height="50" rx="12" fill="#29405A"/>
+    <rect x="28" y="368" width="624" height="57" rx="12" fill="#B9EBDD"/>
+
+    <g text-anchor="middle" font-size="26" fill="#F4F8FF">
+      <g font-size="22" font-weight="700" fill="#C7D8EC">
+        <text x="180" y="104">E1 &#183; Beneficiary</text>
+        <text x="500" y="104">E2 &#183; Device</text>
+      </g>
+      <text x="180" y="134">No prior record</text>
+      <text x="500" y="134">Previously seen device</text>
+      <text x="340" y="221">Same evidence for both methods</text>
+      <text x="180" y="309">Reason-code template</text>
+      <text x="500" y="309">Optional AI explainer</text>
+      <text x="340" y="405" font-size="27" font-weight="700" fill="#142E29">Independent evaluation</text>
+    </g>
+  </g>
+</svg>
