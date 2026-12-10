@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.2-sol",
+  "captureMethod": "One fresh Codex agent invocation per split with no inherited chat history. The model received the split prompt and case inputs; the report replays the captured final JSON.",
+  "reasoningEffort": "low",
+  "modelRevision": null,
+  "elapsedSeconds": null,
+  "incrementalCost": null,
+  "inputSha256": "936152d7d00ec8b49bb9f749e38619e8ee3c6d8a29aac023fcebb67136b83638",
+  "oracleSha256": "09449c98d299268517c050dd2a363d526e9153530d0cdc252ef86b26624088fa",
+  "promptSha256": "2ed473df901cd2b0ce181a7a8c0943e8b25a73f1706a9738345c166e574b24b4",
+  "responseSha256": "91bbd409e109746c45d2bd00fc5995d712377d81e1a863d8848801df87750c71"
+}

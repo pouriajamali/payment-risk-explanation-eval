@@ -1,0 +1,32 @@
+[
+  {
+    "caseId": "D01",
+    "claims": [
+      {"code": "new_beneficiary", "evidenceIds": ["E1"]}
+    ],
+    "requestReview": false
+  },
+  {
+    "caseId": "D02",
+    "claims": [
+      {"code": "new_beneficiary", "evidenceIds": ["E1"]},
+      {"code": "recognized_device", "evidenceIds": ["E2"]}
+    ],
+    "requestReview": true
+  },
+  {
+    "caseId": "D03",
+    "claims": [
+      {"code": "missing_device", "evidenceIds": ["E1"]}
+    ],
+    "requestReview": true
+  },
+  {
+    "caseId": "D04",
+    "claims": [
+      {"code": "known_beneficiary", "evidenceIds": ["E1"]},
+      {"code": "recognized_device", "evidenceIds": ["E2"]}
+    ],
+    "requestReview": false
+  }
+]

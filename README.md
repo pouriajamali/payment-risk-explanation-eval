@@ -1,39 +1,34 @@
 # Payment Risk Explanation Eval
 
-**Status: Planned**
+Can a payment operations analyst trace a risk explanation back to the signals on record? This synthetic .NET 10 lab compares a deterministic reason-code template with structured output captured from Codex. The same evidence and independent manual oracle are used for both methods.
 
-Can a payment operations analyst trace a risk explanation back to the signals on record? The proposed evaluation would compare a deterministic reason-code template with an optional AI-generated explanation on the same annotated synthetic payment cases.
+[Release v0.1.0](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/tag/v0.1.0) · [Download source and evidence ZIP](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/download/v0.1.0/payment-risk-explanation-eval-v0.1.0.zip) · [Download offline HTML demo](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/download/v0.1.0/demo-development.html) · [Quickstart](docs/quickstart.md)
 
-![Planned evaluation flow for a beneficiary with no prior record and a previously seen device. Both signals feed the reason-code template and the optional AI explainer. An independent evaluator checks each output.](assets/planned-evaluation.svg)
+![Development replay showing conflicting payment signals, a template explanation that omits the recognized device, and the recorded Codex explanation with both citations.](assets/evaluation-preview.png)
 
-## Proposed case: signals point in different directions
+## Development results
 
-A synthetic transfer goes to a beneficiary absent from the account's recorded transfer history (**E1**). The device appears in earlier transfers (**E2**). The expected explanation cites both signals, describes the uncertainty and asks an analyst to review the case. Citing E1 to assert account takeover would be an unsupported inference.
+| Method | Cases | Unsupported claims | Material signals omitted | Missed review | Unnecessary review |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reason-code template | 4 | 0 | 2 | 0 | 0 |
+| Recorded Codex | 4 | 0 | 0 | 0 | 0 |
 
-| Planned fixture | What the evaluator should catch |
-| --- | --- |
-| Valid evidence, unsupported conclusion | The cited signal exists, but it does not establish the claim. |
-| Conflicting signals | The explanation leaves out a material signal or fails to request human review. |
-| Insufficient evidence | A missing observation is treated as a known fact or the explanation fails to request human review. |
+Both methods tied on unsupported claims and review. The recorded output covered two additional annotated signals on these development cases. The template intentionally surfaces one primary reason. This is a coverage comparison against a simple baseline on a small scripted corpus.
 
-## Planned evaluation
+- **D01:** A separate negative control cites an existing observation and incorrectly claims confirmed account takeover. The evaluator flags the inference. The control is excluded from both method totals.
+- **D02:** A new beneficiary and a previously seen device point in different directions. Both methods request review. The template omits the device signal.
+- **D03:** Device history is missing. The oracle expects that uncertainty to be stated and asks for review.
 
-Both approaches would receive identical inputs and be assessed against the same annotations. The baseline would map reason codes to fixed text and evidence IDs. The optional AI output would provide an explanation with evidence IDs.
+[Development cases](fixtures/development/cases.json) · [Manual oracle](fixtures/development/oracle.json) · [Negative control](fixtures/development/negative-control.json) · [Executable checks](tests/PaymentRiskEval.Tests/Program.cs)
 
-The independent evaluator would record three outcomes separately:
+## Replay and scope
 
-- **Claim support:** Does the cited evidence support what the explanation asserts?
-- **Signal coverage:** Does the explanation surface every signal marked material for the case?
-- **Human review:** Does the explanation request review when the case annotations call for it?
+The [captured Codex response](fixtures/development/model-response.json) is scored locally and rendered from its structured claims. The [capture manifest](fixtures/development/capture.json) records the visible model identifier, reasoning effort and input hashes. Exact backend revision, latency and incremental cost were unmeasured. [Evaluation ADR](docs/adr-001-evaluator.md) · [Model provenance](docs/model-capture.md)
 
-The comparison would report errors by category, including an outcome where the AI shows no improvement over the template.
+The lab evaluates explanations only. It uses synthetic observations and has no bank, customer, card-data or live decisioning integration. It makes no claim about fraud reduction, model reliability on real data or operational readiness.
 
-The planned implementation targets **C# / .NET 10** with a local CLI, inspectable JSON and an HTML view of the same results. The scope is explanation quality on synthetic cases. Payment blocking, real customer labels and fraud-reduction claims are outside that scope.
+## Feedback and attribution
 
-## Feedback and contributions
+Use [GitHub Issues](https://github.com/pouriajamali/payment-risk-explanation-eval/issues) for bugs, questions or proposed synthetic cases. Include the release and a synthetic reproduction. Report vulnerabilities through the [private reporting route](SECURITY.md).
 
-Use [GitHub Issues](https://github.com/pouriajamali/payment-risk-explanation-eval/issues) for questions, documentation bugs or proposed synthetic cases. For a case proposal, include the synthetic signals and the explanation you expect. Keep personal data and security-sensitive details out of public issues.
-
-## Attribution
-
-Author and maintainer: **Pouria Jamali**. The diagram illustrates a synthetic case designed for this project. Industry context: [European Payments Council, 2026 Payment Threats and Fraud Trends Report](https://www.europeanpaymentscouncil.eu/document-library/reports/2026-payment-threats-and-fraud-trends-report).
+Author and maintainer: **Pouria Jamali**. Original project material is [MIT-licensed](LICENSE). The [original planning diagram](assets/planned-evaluation.svg) is retained for context. Industry context: [European Payments Council, 2026 Payment Threats and Fraud Trends Report](https://www.europeanpaymentscouncil.eu/document-library/reports/2026-payment-threats-and-fraud-trends-report).

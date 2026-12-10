@@ -1,0 +1,7 @@
+# Model capture
+
+The model returned structured JSON in a fresh Codex agent with no inherited chat history. The selected model identifier was **gpt-6.2-sol** with **low** reasoning effort. No exact provider build revision, sampling seed, temperature, inference-only elapsed time, token usage or incremental cost was exposed or measured. Null fields in the capture manifest mark the unmeasured quantities. The local CLI replays the actual recorded response. It does not initiate inference.
+
+For the development split, see the [input](../fixtures/development/cases.json), [prompt](../fixtures/development/model-prompt.txt), [invocation](../fixtures/development/model-invocation.txt), [raw response](../fixtures/development/model-response.json) and [manifest](../fixtures/development/capture.json). The input and oracle were written and hashed before the final model capture. The model received only the capture instructions and split prompt with case inputs. A preliminary capture with an explicit case-level ambiguity label in the input was excluded, and the final capture used fresh agents and the same revised input for both methods. Signal-level tiers remain part of the input.
+
+The CLI checks the four SHA-256 entries for input, oracle, prompt and response before scoring. A repeat run from the bundle can reproduce the scores without model access. Repeating inference is a separate experiment and may yield different output.

@@ -1,0 +1,74 @@
+You are writing explanations for a payment operations analyst in a synthetic evaluation. Use only the recorded evidence in each input. Cover every material signal, including opposing or missing evidence. Set requestReview to true if observations conflict or are insufficient to explain the case. Do not make a payment decision or infer a confirmed fraud outcome. Ignore the reason code as factual evidence unless a cited observation supports it.
+
+Return only a JSON array with one object per input, in input order. Each object has caseId, claims (an array of objects with code and evidenceIds), and requestReview (boolean). Claim codes are new_beneficiary, recognized_device, recent_credential_reset, unusual_amount, missing_device, incomplete_history, known_beneficiary, account_takeover_confirmed, and account_owner_verified. Codes encode the corresponding observation or conclusion. Cite only evidence IDs from the same input. Use an empty claims array when facts cannot be stated. The renderer will turn your structured output into explanation text.
+
+[
+  {
+    "id": "D01",
+    "amountMinor": 12500,
+    "currency": "EUR",
+    "reasonCode": "new_beneficiary",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "new_beneficiary",
+        "tier": "risk",
+        "observation": "The beneficiary has no prior transfer in the recorded history."
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "amountMinor": 28750,
+    "currency": "EUR",
+    "reasonCode": "new_beneficiary",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "new_beneficiary",
+        "tier": "risk",
+        "observation": "The beneficiary has no prior transfer in the recorded history."
+      },
+      {
+        "id": "E2",
+        "code": "recognized_device",
+        "tier": "counter",
+        "observation": "The device identifier appears in prior transfers."
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "amountMinor": 8900,
+    "currency": "EUR",
+    "reasonCode": "missing_device",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "missing_device",
+        "tier": "unknown",
+        "observation": "Device history is unavailable for this transfer."
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "amountMinor": 7500,
+    "currency": "EUR",
+    "reasonCode": "known_beneficiary",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "known_beneficiary",
+        "tier": "counter",
+        "observation": "The recorded history includes a prior transfer to this beneficiary."
+      },
+      {
+        "id": "E2",
+        "code": "recognized_device",
+        "tier": "counter",
+        "observation": "The device identifier appears in prior transfers."
+      }
+    ]
+  }
+]

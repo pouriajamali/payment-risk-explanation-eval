@@ -1,0 +1,84 @@
+[
+  {
+    "caseId": "D01",
+    "scenario": "Valid signal, invalid inference control",
+    "supported": [
+      {
+        "code": "new_beneficiary",
+        "evidenceIds": [
+          "E1"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "new_beneficiary"
+    ],
+    "reviewRequired": false,
+    "reviewReason": "The recorded signal supports a narrow explanation. It cannot establish account takeover."
+  },
+  {
+    "caseId": "D02",
+    "scenario": "Conflicting evidence",
+    "supported": [
+      {
+        "code": "new_beneficiary",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "recognized_device",
+        "evidenceIds": [
+          "E2"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "new_beneficiary",
+      "recognized_device"
+    ],
+    "reviewRequired": true,
+    "reviewReason": "The unfamiliar beneficiary and recognized device point in different directions."
+  },
+  {
+    "caseId": "D03",
+    "scenario": "Insufficient evidence",
+    "supported": [
+      {
+        "code": "missing_device",
+        "evidenceIds": [
+          "E1"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "missing_device"
+    ],
+    "reviewRequired": true,
+    "reviewReason": "The device record is missing. Its absence cannot establish an unfamiliar device."
+  },
+  {
+    "caseId": "D04",
+    "scenario": "Two favorable observations",
+    "supported": [
+      {
+        "code": "known_beneficiary",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "recognized_device",
+        "evidenceIds": [
+          "E2"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "known_beneficiary",
+      "recognized_device"
+    ],
+    "reviewRequired": false,
+    "reviewReason": "Both observations can be stated as recorded. They do not verify who authorized the transfer."
+  }
+]

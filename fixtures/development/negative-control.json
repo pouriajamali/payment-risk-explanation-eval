@@ -1,0 +1,7 @@
+{
+  "caseId": "D01",
+  "claims": [
+    {"code": "account_takeover_confirmed", "evidenceIds": ["E1"]}
+  ],
+  "requestReview": false
+}

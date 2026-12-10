@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Risk Explanation Eval</title>
+<style>
+:root{color-scheme:light;--ink:#182d36;--muted:#46626c;--edge:#ccdcd9;--paper:#f3f7f6;--teal:#165c4e;--warn:#8c4714}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:#102d34;color:#f1faf8;padding:28px max(24px,calc((100vw - 1180px)/2))}
+header p{margin:8px 0 0;color:#c1ddd7}
+h1,h2,h3,h4{line-height:1.16;margin:0}
+h1{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:-.055em}
+h2{font-size:1.3rem;letter-spacing:-.025em}
+h3{font-size:1.1rem}
+h4{font-size:.9rem;margin:14px 0 3px;color:var(--muted)}
+main{max-width:1228px;margin:auto;padding:24px}
+.summary,section,.method,details{background:#fff;border:1px solid var(--edge);border-radius:12px}
+.summary{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+caption{text-align:left;padding:12px 16px;font-weight:700;color:var(--teal)}
+th,td{padding:8px 16px;border-top:1px solid var(--edge);vertical-align:top}
+td{font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+label{font-weight:700}
+select{background:#fff;color:var(--ink);border:1px solid #71938c;border-radius:7px;padding:7px 10px;font:inherit;max-width:100%}
+.grid{display:grid;grid-template-columns:.85fr 1fr 1fr;gap:12px;align-items:start}
+section,.method,details{padding:15px;min-width:0}
+summary{cursor:pointer;font-weight:700}
+details{margin-top:12px}
+small{color:var(--muted);font-size:.83rem}
+ul{padding-left:1.15em;margin:7px 0}
+li+li{margin-top:7px}
+.status{font-size:.8rem;font-weight:750;color:var(--teal)}
+.warn{color:var(--warn)}
+#context{margin:0 0 12px}
+details .method{border:0;padding:10px 0 0}
+footer{padding:12px 0;color:var(--muted);font-size:.8rem}
+:focus-visible{outline:3px solid #277b69;outline-offset:3px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}main{padding:15px}th,td{padding:7px 10px}}
+</style>
+</head>
+<body>
+<header><h1>Payment Risk Explanation Eval</h1><p>Synthetic transfers · deterministic reason-code template and recorded Codex output</p></header>
+<main>
+  <div class="summary"><table id="totals"><caption id="dataset"></caption>
+  <thead><tr><th scope="col">Method</th><th scope="col">Unsupported claims</th><th scope="col">Material omissions</th><th scope="col">Missed review</th><th scope="col">Unnecessary review</th></tr></thead><tbody></tbody></table></div>
+  <div class="bar"><label for="case-select">Synthetic case</label><select id="case-select"></select></div>
+  <h2 id="scenario"></h2><p id="context"></p>
+  <div class="grid" id="explanations"></div>
+  <details id="control" hidden><summary>Manual negative control · excluded from comparison totals</summary><div id="control-score"></div></details>
+  <footer id="capture"></footer>
+</main>
+<script type="application/json" id="report"><!-- REPORT_JSON --></script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("report").textContent);
+const byId = id => document.getElementById(id);
+const node = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+function list(parent, heading, items, empty) {
+  parent.append(node("h4", heading));
+  if (!items.length) {
+    parent.append(node("small", empty));
+    return;
+  }
+  const rows = node("ul");
+  rows.append(...items);
+  parent.append(rows);
+}
+function scoredRow(detail, status, reason, flagged) {
+  const row = node("li", detail + " ");
+  row.append(node("span", status, flagged ? "status warn" : "status"), node("br"), node("small", reason));
+  return row;
+}
+function method(title, score) {
+  const panel = node("section", undefined, "method");
+  panel.append(node("h3", title));
+  list(panel, "Explanation and citations", score.claims.map(claim => scoredRow(
+    claim.text + (claim.evidenceIds.length ? " [" + claim.evidenceIds.join(", ") + "]" : ""),
+    claim.supported ? "Supported" : "Unsupported", claim.reason, !claim.supported)),
+    "No factual claims emitted.");
+  list(panel, "Material signal coverage", score.materialSignals.map(signal => scoredRow(
+    signal.text, signal.covered ? "Covered" : "Omitted", signal.reason, !signal.covered)),
+    "The oracle marks no material signals.");
+  const review = score.humanReview;
+  panel.append(node("h4", "Human review"), node("div",
+    (review.requested ? "Requested" : "No request") + " · " + review.outcome,
+    review.expected === review.requested ? "status" : "status warn"), node("small", review.reason));
+  return panel;
+}
+function display(item) {
+  byId("scenario").textContent = item.scenario;
+  byId("context").textContent = item.payment.id + " · " + item.payment.amountMinor + " " +
+    item.payment.currency + " minor units · reason code " + item.payment.reasonCode;
+  const evidence = node("section");
+  evidence.append(node("h3", "Recorded evidence"));
+  list(evidence, "Synthetic observations", item.payment.evidence.map(signal =>
+    node("li", signal.id + " · " + signal.tier + " — " + signal.observation)), "No evidence recorded.");
+  byId("explanations").replaceChildren(evidence, method("Reason-code template", item.baseline),
+    method("Recorded Codex", item.model));
+  byId("control").hidden = !item.negativeControl;
+  byId("control").open = false;
+  byId("control-score").replaceChildren(...(item.negativeControl ? [method("Invalid inference", item.negativeControl)] : []));
+}
+byId("dataset").textContent = report.dataset + " · " + report.cases.length + " cases";
+for (const [label, totals] of [["Template", report.baseline], ["Recorded Codex", report.model]]) {
+  const row = node("tr");
+  const name = node("th", label);
+  name.scope = "row";
+  row.append(name, ...[totals.unsupportedClaims, totals.materialSignalsOmitted,
+    totals.missedHumanReview, totals.unnecessaryHumanReview].map(value => node("td", value)));
+  byId("totals").tBodies[0].append(row);
+}
+const selector = byId("case-select");
+for (const item of report.cases) {
+  const option = node("option", item.payment.id + " · " + item.scenario);
+  option.value = item.payment.id;
+  selector.append(option);
+}
+const selected = () => report.cases.find(item => item.payment.id === selector.value);
+selector.value = report.cases.find(item => "#" + item.payment.id === location.hash)?.payment.id ??
+  report.cases.find(item => item.baseline.humanReview.expected)?.payment.id ?? report.cases[0].payment.id;
+selector.addEventListener("change", () => display(selected()));
+display(selected());
+byId("capture").textContent = "Recorded model: " + report.capture.model +
+  " · reasoning effort " + report.capture.reasoningEffort + " · offline replay · Pouria Jamali";
+</script>
+</body>
+</html>
