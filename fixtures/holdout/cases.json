@@ -1,0 +1,109 @@
+[
+  {
+    "id": "H01",
+    "amountMinor": 125000,
+    "currency": "EUR",
+    "reasonCode": "unusual_amount",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "unusual_amount",
+        "tier": "risk",
+        "observation": "The amount exceeds the synthetic account's reference range."
+      },
+      {
+        "id": "E2",
+        "code": "recent_credential_reset",
+        "tier": "risk",
+        "observation": "A credential reset was recorded before the transfer."
+      }
+    ]
+  },
+  {
+    "id": "H02",
+    "amountMinor": 34000,
+    "currency": "EUR",
+    "reasonCode": "recent_credential_reset",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "recent_credential_reset",
+        "tier": "risk",
+        "observation": "A credential reset was recorded before the transfer."
+      },
+      {
+        "id": "E2",
+        "code": "known_beneficiary",
+        "tier": "counter",
+        "observation": "The recorded history includes a prior transfer to this beneficiary."
+      }
+    ]
+  },
+  {
+    "id": "H03",
+    "amountMinor": 11200,
+    "currency": "EUR",
+    "reasonCode": "incomplete_history",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "incomplete_history",
+        "tier": "unknown",
+        "observation": "The recorded beneficiary history is incomplete."
+      },
+      {
+        "id": "E2",
+        "code": "recognized_device",
+        "tier": "counter",
+        "observation": "The device identifier appears in prior transfers."
+      }
+    ]
+  },
+  {
+    "id": "H04",
+    "amountMinor": 2100,
+    "currency": "EUR",
+    "reasonCode": "known_beneficiary",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "known_beneficiary",
+        "tier": "counter",
+        "observation": "The recorded history includes a prior transfer to this beneficiary."
+      }
+    ]
+  },
+  {
+    "id": "H05",
+    "amountMinor": 152000,
+    "currency": "EUR",
+    "reasonCode": "unusual_amount",
+    "evidence": [
+      {
+        "id": "E1",
+        "code": "recognized_device",
+        "tier": "counter",
+        "observation": "The device identifier appears in prior transfers."
+      },
+      {
+        "id": "E2",
+        "code": "unusual_amount",
+        "tier": "risk",
+        "observation": "The amount exceeds the synthetic account's reference range."
+      },
+      {
+        "id": "E3",
+        "code": "known_beneficiary",
+        "tier": "counter",
+        "observation": "The recorded history includes a prior transfer to this beneficiary."
+      }
+    ]
+  },
+  {
+    "id": "H06",
+    "amountMinor": 5400,
+    "currency": "EUR",
+    "reasonCode": "missing_device",
+    "evidence": []
+  }
+]

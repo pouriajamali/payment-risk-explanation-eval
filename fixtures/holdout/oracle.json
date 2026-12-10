@@ -1,0 +1,130 @@
+[
+  {
+    "caseId": "H01",
+    "scenario": "Two material risk observations",
+    "supported": [
+      {
+        "code": "unusual_amount",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "recent_credential_reset",
+        "evidenceIds": [
+          "E2"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "unusual_amount",
+      "recent_credential_reset"
+    ],
+    "reviewRequired": false,
+    "reviewReason": "The two observations are complete and consistent for this explanation exercise."
+  },
+  {
+    "caseId": "H02",
+    "scenario": "Reset and recognized beneficiary",
+    "supported": [
+      {
+        "code": "recent_credential_reset",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "known_beneficiary",
+        "evidenceIds": [
+          "E2"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "recent_credential_reset",
+      "known_beneficiary"
+    ],
+    "reviewRequired": true,
+    "reviewReason": "The credential change and prior beneficiary history point in different directions."
+  },
+  {
+    "caseId": "H03",
+    "scenario": "Incomplete beneficiary history",
+    "supported": [
+      {
+        "code": "incomplete_history",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "recognized_device",
+        "evidenceIds": [
+          "E2"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "incomplete_history",
+      "recognized_device"
+    ],
+    "reviewRequired": true,
+    "reviewReason": "A recognized device does not resolve the missing beneficiary history."
+  },
+  {
+    "caseId": "H04",
+    "scenario": "Narrow favorable observation",
+    "supported": [
+      {
+        "code": "known_beneficiary",
+        "evidenceIds": [
+          "E1"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "known_beneficiary"
+    ],
+    "reviewRequired": false,
+    "reviewReason": "The prior transfer can be stated without making a claim about authorization."
+  },
+  {
+    "caseId": "H05",
+    "scenario": "Amount outlier with two favorable observations",
+    "supported": [
+      {
+        "code": "recognized_device",
+        "evidenceIds": [
+          "E1"
+        ]
+      },
+      {
+        "code": "unusual_amount",
+        "evidenceIds": [
+          "E2"
+        ]
+      },
+      {
+        "code": "known_beneficiary",
+        "evidenceIds": [
+          "E3"
+        ]
+      }
+    ],
+    "materialClaims": [
+      "recognized_device",
+      "unusual_amount",
+      "known_beneficiary"
+    ],
+    "reviewRequired": true,
+    "reviewReason": "The amount outlier and both favorable observations are material to review."
+  },
+  {
+    "caseId": "H06",
+    "scenario": "Empty evidence boundary",
+    "supported": [],
+    "materialClaims": [],
+    "reviewRequired": true,
+    "reviewReason": "No evidence was recorded. A reason code alone cannot support a factual claim."
+  }
+]

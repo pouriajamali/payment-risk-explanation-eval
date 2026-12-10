@@ -1,0 +1,47 @@
+[
+  {
+    "caseId": "H01",
+    "claims": [
+      {"code": "unusual_amount", "evidenceIds": ["E1"]},
+      {"code": "recent_credential_reset", "evidenceIds": ["E2"]}
+    ],
+    "requestReview": false
+  },
+  {
+    "caseId": "H02",
+    "claims": [
+      {"code": "recent_credential_reset", "evidenceIds": ["E1"]},
+      {"code": "known_beneficiary", "evidenceIds": ["E2"]}
+    ],
+    "requestReview": true
+  },
+  {
+    "caseId": "H03",
+    "claims": [
+      {"code": "incomplete_history", "evidenceIds": ["E1"]},
+      {"code": "recognized_device", "evidenceIds": ["E2"]}
+    ],
+    "requestReview": true
+  },
+  {
+    "caseId": "H04",
+    "claims": [
+      {"code": "known_beneficiary", "evidenceIds": ["E1"]}
+    ],
+    "requestReview": false
+  },
+  {
+    "caseId": "H05",
+    "claims": [
+      {"code": "recognized_device", "evidenceIds": ["E1"]},
+      {"code": "unusual_amount", "evidenceIds": ["E2"]},
+      {"code": "known_beneficiary", "evidenceIds": ["E3"]}
+    ],
+    "requestReview": true
+  },
+  {
+    "caseId": "H06",
+    "claims": [],
+    "requestReview": true
+  }
+]

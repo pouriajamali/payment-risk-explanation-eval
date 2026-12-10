@@ -2,9 +2,9 @@ using System.Globalization;
 using System.Text.Json;
 using PaymentRiskEval;
 
-if (args.Length != 2 || args[0] != "development")
+if (args.Length != 2 || args[0] is not ("development" or "holdout"))
 {
-    Console.Error.WriteLine("Usage from the repository root: dotnet run --project src/PaymentRiskEval -- development <output-directory>");
+    Console.Error.WriteLine("Usage from the repository root: dotnet run --project src/PaymentRiskEval -- <development|holdout> <output-directory>");
     return 2;
 }
 
