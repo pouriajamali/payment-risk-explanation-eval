@@ -1,5 +1,7 @@
 # Payment Risk Explanation Eval
 
+Maintained by [Pouria Jamali](https://github.com/pouriajamali) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 Can a payment operations analyst trace a risk explanation back to the signals on record? This synthetic .NET 10 lab compares a deterministic reason-code template with structured output captured from Codex. Both methods see the same evidence and are scored against the same independent manual oracle.
 
 [Release v0.2.0](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/tag/v0.2.0) · [Download source and evidence ZIP](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/download/v0.2.0/payment-risk-explanation-eval-v0.2.0.zip) · [Download offline holdout demo](https://github.com/pouriajamali/payment-risk-explanation-eval/releases/download/v0.2.0/demo-holdout.html) · [Quickstart](docs/quickstart.md)
@@ -28,7 +30,7 @@ The recorded output covered five more material signals on the six held-out cases
 
 The CLI produces JSON and a self-contained offline HTML view with the evidence, both explanations, and reasons for each score. Version v0.1.0 covers the development MVP. Version v0.2.0 adds a distinct holdout and verifies the exact recorded inputs and outputs during offline replay.
 
-The [holdout response](fixtures/holdout/model-response.json) was captured from Codex as structured claims. The [manifest](fixtures/holdout/capture.json) records the visible model identifier and reasoning effort. Exact backend revision, latency and incremental cost were unmeasured. [Evaluation ADR](docs/adr-001-evaluator.md) · [Model provenance](docs/model-capture.md) · [Portfolio draft](docs/promotion.md)
+The [holdout response](fixtures/holdout/model-response.json) was captured from Codex as structured claims. The [manifest](fixtures/holdout/capture.json) records the visible model identifier and reasoning effort. Exact backend revision, latency and incremental cost were unmeasured. [Evaluation ADR](docs/adr-001-evaluator.md) · [Model provenance](docs/model-capture.md) · [Case study](docs/promotion.md)
 
 The lab evaluates explanation quality on synthetic cases. It has no bank, customer, card-data or live decisioning integration. The experiment does not support claims about fraud reduction or performance in production.
 
