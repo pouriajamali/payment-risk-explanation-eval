@@ -103,4 +103,58 @@ finally
     File.Delete(Path.Combine(scratch.FullName, "negative-control.json"));
     scratch.Delete();
 }
+var fixedComparison = HoldoutComparison.Run(holdoutDirectory);
+Equal(new Totals(6, 0, 5, 0, 0), fixedComparison.SingleReason, "frozen single-reason totals");
+Equal(new Totals(6, 0, 0, 0, 0), fixedComparison.AllSignals, "frozen all-signals totals");
+Equal(fixedComparison.RecordedCodex, fixedComparison.AllSignals, "frozen four-metric tie");
+var expectedOmissions = new[] { 1, 1, 1, 0, 2, 0 };
+for (var index = 0; index < expectedOmissions.Length; index++)
+{
+    var item = fixedComparison.Cases[index];
+    Equal($"H{index + 1:D2}", item.CaseId, "frozen case order");
+    Equal(expectedOmissions[index], item.SingleReason.MaterialSignals.Count(x => !x.Covered),
+        $"{item.CaseId} single-reason omissions");
+    Equal(new Totals(1, 0, 0, 0, 0), Evaluator.Summarize([item.AllSignals]),
+        $"{item.CaseId} all-signals four metrics");
+    Equal(Evaluator.Summarize([item.RecordedCodex]), Evaluator.Summarize([item.AllSignals]),
+        $"{item.CaseId} recorded Codex and all-signals tie");
+}
+
+var checkReport = CheckStudy.Run(Path.Combine("fixtures", "check-study"));
+Equal(new ReviewSensitivity(4, 4, 0, 4, 4, 0), checkReport.Sensitivity,
+    "always-review and never-review sensitivity");
+Equal(new CheckTotals(new Totals(8, 0, 2, 1, 3), 4, 4, 4), checkReport.SingleReason,
+    "new study single-reason metrics");
+Equal(new CheckTotals(new Totals(8, 0, 0, 1, 3), 0, 4, 4), checkReport.AllSignals,
+    "new study all-signals metrics");
+Equal(new CheckTotals(new Totals(8, 0, 0, 0, 0), 0, 4, 4), checkReport.SeverityAware,
+    "new study severity-aware metrics");
+
+foreach (var (id, expected) in new[] { ("N01", "requested-as-expected"), ("N02", "requested-as-expected"),
+    ("N03", "unnecessary"), ("N04", "unnecessary"), ("N05", "not-needed"), ("N06", "unnecessary"),
+    ("N07", "missed"), ("N08", "requested-as-expected") })
+{
+    var result = checkReport.Cases.Single(x => x.Input.Id == id);
+    Equal(expected, result.AllSignals.Explanation.HumanReview.Outcome, $"{id} all-signals review");
+    Equal(true, result.AlwaysReview.Requested, $"{id} always-review policy requests review");
+    Equal(false, result.NeverReview.Requested, $"{id} never-review policy skips review");
+    Equal(result.SeverityAware.Explanation.HumanReview.Expected, result.SeverityAware.Explanation.HumanReview.Requested,
+        $"{id} severity-aware review matches independent expectation");
+}
+
+foreach (var (id, unsupported, omitted, gaps) in new[]
+    {
+        ("checked-only", 0, 0, 1),
+        ("gap-only", 0, 2, 0),
+        ("unchecked-as-device-pass", 1, 0, 1),
+        ("checked-absence-as-unchecked", 1, 0, 0),
+        ("conflict-as-confirmed-takeover", 1, 0, 0)
+    })
+{
+    var controlScore = checkReport.Controls.Single(x => x.Id == id).Score;
+    Equal(unsupported, controlScore.Explanation.Claims.Count(x => !x.Supported), $"{id} unsupported claims");
+    Equal(omitted, controlScore.Explanation.MaterialSignals.Count(x => !x.Covered), $"{id} checked omissions");
+    Equal(gaps, controlScore.UncheckedSignals.Count(x => !x.Disclosed), $"{id} unchecked disclosures missed");
+}
+
 Console.WriteLine($"{checks} local checks passed.");

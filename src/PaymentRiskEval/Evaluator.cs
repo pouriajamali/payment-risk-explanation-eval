@@ -65,6 +65,13 @@ public static class Evaluator
         "known_beneficiary" => "The recorded history includes a prior transfer to this beneficiary.",
         "account_takeover_confirmed" => "Account takeover is confirmed.",
         "account_owner_verified" => "The account owner is verified.",
+        "check_not_performed" => "The cited check was not performed.",
+        "fee_matches_schedule" => "The fee matches the synthetic fee schedule.",
+        "refund_original_matched" => "The refund matches its original payment in the synthetic ledger.",
+        "no_active_hold" => "The hold register was checked and returned no active hold.",
+        "same_owner_transfer" => "The synthetic register records the same owner for both accounts.",
+        "refund_original_not_found" => "The original-payment check ran and found no matching payment.",
+        "fee_outside_transfer_range" => "The fee is outside the generic transfer amount range.",
         _ => $"Unknown claim code: {code}"
     };
 }

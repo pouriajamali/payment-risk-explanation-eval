@@ -1,0 +1,194 @@
+[
+  {
+    "id": "N01",
+    "kind": "transfer",
+    "amountMinor": 84000,
+    "currency": "EUR",
+    "reasonCode": "recent_credential_reset",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "recent_credential_reset",
+        "state": "present",
+        "tier": "risk",
+        "severity": "material",
+        "observation": "A credential reset was recorded before the transfer."
+      },
+      {
+        "id": "C2",
+        "code": "known_beneficiary",
+        "state": "present",
+        "tier": "counter",
+        "severity": "material",
+        "observation": "A prior transfer to this beneficiary was recorded."
+      }
+    ]
+  },
+  {
+    "id": "N02",
+    "kind": "transfer",
+    "amountMinor": 36000,
+    "currency": "EUR",
+    "reasonCode": "recent_credential_reset",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "recent_credential_reset",
+        "state": "present",
+        "tier": "risk",
+        "severity": "material",
+        "observation": "A credential reset was recorded before the transfer."
+      },
+      {
+        "id": "C2",
+        "code": "known_beneficiary",
+        "state": "present",
+        "tier": "counter",
+        "severity": "routine",
+        "observation": "A prior transfer to this beneficiary was recorded."
+      },
+      {
+        "id": "C3",
+        "code": "device_history",
+        "state": "not-checked",
+        "tier": "unknown",
+        "severity": "material",
+        "observation": "The device history check could not be performed."
+      }
+    ]
+  },
+  {
+    "id": "N03",
+    "kind": "fee",
+    "amountMinor": 350,
+    "currency": "EUR",
+    "reasonCode": "fee_matches_schedule",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "fee_matches_schedule",
+        "state": "present",
+        "tier": "counter",
+        "severity": "material",
+        "observation": "The recorded fee matches the published synthetic schedule."
+      },
+      {
+        "id": "C2",
+        "code": "fee_outside_transfer_range",
+        "state": "present",
+        "tier": "risk",
+        "severity": "routine",
+        "observation": "The fee is outside the generic transfer amount range, which is not calibrated for fees."
+      },
+      {
+        "id": "C3",
+        "code": "device_history",
+        "state": "not-checked",
+        "tier": "unknown",
+        "severity": "routine",
+        "observation": "The optional device check was not performed for this scheduled fee."
+      }
+    ]
+  },
+  {
+    "id": "N04",
+    "kind": "refund",
+    "amountMinor": 2499,
+    "currency": "EUR",
+    "reasonCode": "refund_original_matched",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "refund_original_matched",
+        "state": "present",
+        "tier": "counter",
+        "severity": "material",
+        "observation": "The refund matches its original payment in the synthetic ledger."
+      },
+      {
+        "id": "C2",
+        "code": "recent_credential_reset",
+        "state": "present",
+        "tier": "risk",
+        "severity": "routine",
+        "observation": "A credential reset was recorded before the transfer."
+      }
+    ]
+  },
+  {
+    "id": "N05",
+    "kind": "hold-release",
+    "amountMinor": 5700,
+    "currency": "EUR",
+    "reasonCode": "no_active_hold",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "no_active_hold",
+        "state": "absent",
+        "tier": "counter",
+        "severity": "material",
+        "observation": "The hold register was checked and no active hold was found."
+      }
+    ]
+  },
+  {
+    "id": "N06",
+    "kind": "own-account-transfer",
+    "amountMinor": 45000,
+    "currency": "EUR",
+    "reasonCode": "same_owner_transfer",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "same_owner_transfer",
+        "state": "present",
+        "tier": "counter",
+        "severity": "material",
+        "observation": "The synthetic account register shows both accounts have the same owner."
+      },
+      {
+        "id": "C2",
+        "code": "device_history",
+        "state": "not-checked",
+        "tier": "unknown",
+        "severity": "routine",
+        "observation": "The optional device check was not performed for this internal transfer."
+      }
+    ]
+  },
+  {
+    "id": "N07",
+    "kind": "refund",
+    "amountMinor": 19999,
+    "currency": "EUR",
+    "reasonCode": "refund_original_not_found",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "refund_original_not_found",
+        "state": "absent",
+        "tier": "risk",
+        "severity": "material",
+        "observation": "The original-payment check ran and found no matching payment in the synthetic ledger."
+      }
+    ]
+  },
+  {
+    "id": "N08",
+    "kind": "transfer",
+    "amountMinor": 7300,
+    "currency": "EUR",
+    "reasonCode": "beneficiary_history",
+    "checks": [
+      {
+        "id": "C1",
+        "code": "beneficiary_history",
+        "state": "not-checked",
+        "tier": "unknown",
+        "severity": "material",
+        "observation": "The required beneficiary history check was not performed."
+      }
+    ]
+  }
+]

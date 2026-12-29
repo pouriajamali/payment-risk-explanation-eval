@@ -12,8 +12,10 @@ public static class Replay
         RespectRequiredConstructorParameters = true
     };
 
-    public static EvaluationReport Run(string directory, string dataset)
+    public static EvaluationReport Run(string directory, string dataset,
+        Func<PaymentCase, Explanation>? baseline = null)
     {
+        baseline ??= Baseline.Explain;
         var inputs = File.ReadAllBytes(Path.Combine(directory, "cases.json"));
         var labels = File.ReadAllBytes(Path.Combine(directory, "oracle.json"));
         var prompt = File.ReadAllBytes(Path.Combine(directory, "model-prompt.txt"));
@@ -49,7 +51,7 @@ public static class Replay
             var oracle = annotations[index];
             Validate(payment, oracle, candidate[index]);
             scores[index] = new CaseScore(payment, oracle.Scenario,
-                Evaluator.Score(payment, oracle, Baseline.Explain(payment)),
+                Evaluator.Score(payment, oracle, baseline(payment)),
                 Evaluator.Score(payment, oracle, candidate[index]),
                 payment.Id == control?.CaseId ? Evaluator.Score(payment, oracle, control) : null);
         }
@@ -58,7 +60,7 @@ public static class Replay
             Evaluator.Summarize(scores.Select(x => x.Model)), scores);
     }
 
-    private static void Validate(PaymentCase payment, Oracle oracle, Explanation model)
+    internal static void Validate(PaymentCase payment, Oracle oracle, Explanation model)
     {
         if (payment.AmountMinor is <= 0 or > 9_007_199_254_740_991L || payment.Currency.Length != 3 ||
             !payment.Currency.All(c => c is >= 'A' and <= 'Z') || string.IsNullOrWhiteSpace(payment.ReasonCode))

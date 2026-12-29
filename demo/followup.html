@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Payment Risk Explanation Eval</title>
+<style>
+:root{color-scheme:light;--ink:#162a34;--muted:#435b67;--line:#cad9df;--accent:#075c55;--warn:#8b3f16}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f8;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:#10313c;color:#f1fbfb;padding:28px max(24px,calc((100vw - 1120px)/2))}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.045em}
+header p{color:#cce1e5;margin-top:8px}
+main{max-width:1168px;margin:auto;padding:22px 24px}
+section,details,.table-wrap{background:white;border:1px solid var(--line);border-radius:10px}
+section,details{padding:14px;min-width:0}
+h2{font-size:1.22rem;margin-bottom:7px}
+h3{font-size:1.04rem}
+h4{margin:9px 0 5px;font-size:.91rem}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.86rem}
+caption{text-align:left;padding:10px 12px;color:var(--accent);font-weight:750}
+th,td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.bar{display:flex;align-items:center;gap:10px;margin:16px 0 10px;flex-wrap:wrap}
+label,summary,strong{font-weight:700}
+select{font:inherit;background:white;color:var(--ink);border:1px solid #758c95;border-radius:6px;padding:6px 9px;max-width:100%}
+ul{margin:5px 0 0;padding-left:1.16em}
+li+li{margin-top:5px}
+small,.note{color:var(--muted);font-size:.83rem}
+.warn{color:var(--warn)}
+.ok{color:var(--accent)}
+details{margin-top:10px}
+summary{cursor:pointer}
+#sensitivity,#case-sensitivity{margin:8px 0}
+:focus-visible{outline:3px solid #1b796d;outline-offset:2px}
+@media(max-width:760px){main{padding:14px}.grid{grid-template-columns:1fr}th,td{padding:6px 8px}}
+</style>
+</head>
+<body>
+<header><h1>Payment Risk Explanation Eval</h1><p id="context"></p></header>
+<main>
+<div class="table-wrap">
+<table><caption id="caption"></caption><thead id="columns"></thead><tbody id="totals"></tbody></table>
+</div>
+<p id="sensitivity" class="note"></p>
+<div class="bar"><label for="case-select">Synthetic case</label><select id="case-select"></select></div>
+<h2 id="scenario"></h2><p id="amount" class="note"></p>
+<section aria-labelledby="evidence-title"><h3 id="evidence-title">Evidence and check status</h3><ul id="evidence"></ul></section>
+<div id="methods" class="grid"></div>
+<p id="case-sensitivity" class="note"></p>
+<div id="controls"></div>
+</main>
+<script type="application/json" id="report"><!-- REPORT_JSON --></script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("report").textContent);
+const frozen = Boolean(report.referenceCommit);
+const element = id => document.getElementById(id);
+function node(tag, text, style) {
+    const item = document.createElement(tag);
+    if (text !== undefined) item.textContent = text;
+    if (style) item.className = style;
+    return item;
+}
+function rows(panel, heading, items, empty) {
+    panel.append(node("h4", heading));
+    if (!items.length) {
+        panel.append(node("small", empty));
+        return;
+    }
+    const list = node("ul");
+    list.append(...items);
+    panel.append(list);
+}
+function scored(text, label, reason, pass) {
+    const row = node("li", text + " ");
+    row.append(node("strong", label, pass ? "ok" : "warn"), node("br"), node("small", reason));
+    return row;
+}
+function method(title, details) {
+    const score = frozen ? details : details.explanation;
+    const section = node("section");
+    section.append(node("h3", title));
+    rows(section, "Claims and citations", score.claims.map(claim => scored(
+        claim.text + " [" + claim.evidenceIds.join(", ") + "]",
+        claim.supported ? "Supported" : "Unsupported", claim.reason, claim.supported)), "No factual claims.");
+    rows(section, "Material coverage", score.materialSignals.map(signal => scored(
+        signal.text, signal.covered ? "Covered" : "Omitted", signal.reason, signal.covered)), "No material signals.");
+    if (!frozen) {
+        rows(section, "Not checked disclosures", details.uncheckedSignals.map(gap => scored(
+            gap.checkId + " · " + gap.check.replaceAll("_", " "),
+            gap.disclosed ? "Not checked disclosed" : "Silent gap", gap.reason, gap.disclosed)), "No expected disclosures.");
+    }
+    const review = score.humanReview;
+    section.append(node("h4", "Human review"), node("strong", review.outcome.replaceAll("-", " "),
+        review.requested === review.expected ? "ok" : "warn"), node("br"), node("small", review.reason));
+    return section;
+}
+const columns = ["Method", "Unsupported claims", "Material omissions", "Missed review", "Unnecessary review"];
+if (!frozen) columns.push("Silent gaps");
+const header = node("tr");
+for (const name of columns) {
+    const cell = node("th", name);
+    cell.scope = "col";
+    header.append(cell);
+}
+element("columns").append(header);
+const methods = [["Single reason", "singleReason"], ["All qualifying signals", "allSignals"],
+    frozen ? ["Recorded response", "recordedCodex"] : ["Severity-aware rule", "severityAware"]];
+for (const [title, key] of methods) {
+    const score = frozen ? report[key] : report[key].existingMetrics;
+    const values = [score.unsupportedClaims, score.materialSignalsOmitted, score.missedHumanReview, score.unnecessaryHumanReview];
+    if (!frozen) values.push(report[key].undisclosedUncheckedSignals);
+    const row = node("tr");
+    const label = node("th", title);
+    label.scope = "row";
+    row.append(label, ...values.map(value => node("td", value)));
+    element("totals").append(row);
+}
+element("caption").textContent = report.cases.length + " cases · error counts";
+element("context").textContent = frozen ? "Frozen v0.2.0 holdout · per-case comparison" :
+    "Synthetic check study · completed observations and not checked disclosures";
+if (!frozen) {
+    const s = report.sensitivity;
+    element("sensitivity").textContent = "Always review: " + s.alwaysUnnecessary + "/" + s.routineCases +
+        " unnecessary. Never review: " + s.neverMissed + "/" + s.requiredCases + " required reviews missed.";
+}
+const select = element("case-select");
+for (const item of report.cases) {
+    const id = frozen ? item.caseId : item.input.id;
+    const option = node("option", id + " · " + item.scenario);
+    option.value = id;
+    select.append(option);
+}
+function display() {
+    const item = report.cases.find(x => (frozen ? x.caseId : x.input.id) === select.value);
+    const payment = frozen ? item.payment : item.input;
+    element("scenario").textContent = item.scenario;
+    element("amount").textContent = payment.amountMinor + " " + payment.currency + " minor units" +
+        (frozen ? "" : " · " + payment.kind);
+    const evidence = frozen ? payment.evidence : payment.checks;
+    const labels = {present: "Checked · present", absent: "Checked · absent", "not-checked": "Not checked"};
+    element("evidence").replaceChildren(...(evidence.length ? evidence.map(observation =>
+        node("li", observation.id + " · " + (frozen ? observation.tier : labels[observation.state]) +
+            " · " + observation.observation)) : [node("li", "No evidence recorded.")]));
+    element("methods").replaceChildren(...methods.map(([title, key]) => method(title, item[key])));
+    if (!frozen) {
+        element("case-sensitivity").textContent = "Always review: " + item.alwaysReview.outcome.replaceAll("-", " ") +
+            " · Never review: " + item.neverReview.outcome.replaceAll("-", " ");
+        element("controls").replaceChildren(...report.controls.filter(x => x.caseId === item.input.id).map(control => {
+            const details = node("details");
+            details.append(node("summary", "Negative control · " + control.id.replaceAll("-", " ")),
+                method("Control score", control.score));
+            return details;
+        }));
+    }
+}
+const requested = location.hash.slice(1);
+select.value = [...select.options].some(option => option.value === requested) ? requested : (frozen ? "H05" : "N02");
+select.addEventListener("change", display);
+display();
+</script>
+</body>
+</html>

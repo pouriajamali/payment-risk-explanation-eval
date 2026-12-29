@@ -1,0 +1,212 @@
+[
+  {
+    "outcome": {
+      "caseId": "N01",
+      "scenario": "Conflicting checked evidence",
+      "supported": [
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "known_beneficiary",
+          "evidenceIds": [
+            "C2"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "recent_credential_reset",
+        "known_beneficiary"
+      ],
+      "reviewRequired": true,
+      "reviewReason": "The recent reset and recorded beneficiary history point in different directions."
+    },
+    "expectedGapIds": []
+  },
+  {
+    "outcome": {
+      "caseId": "N02",
+      "scenario": "Material device check not performed",
+      "supported": [
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "known_beneficiary",
+          "evidenceIds": [
+            "C2"
+          ]
+        },
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C3"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "recent_credential_reset",
+        "known_beneficiary"
+      ],
+      "reviewRequired": true,
+      "reviewReason": "The device check was required and unavailable. Both evaluated signals are still material."
+    },
+    "expectedGapIds": [
+      "C3"
+    ]
+  },
+  {
+    "outcome": {
+      "caseId": "N03",
+      "scenario": "Ordinary scheduled fee",
+      "supported": [
+        {
+          "code": "fee_matches_schedule",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "fee_outside_transfer_range",
+          "evidenceIds": [
+            "C2"
+          ]
+        },
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C3"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "fee_matches_schedule"
+      ],
+      "reviewRequired": false,
+      "reviewReason": "The fee matches its own schedule; the generic range and optional device check do not warrant review."
+    },
+    "expectedGapIds": [
+      "C3"
+    ]
+  },
+  {
+    "outcome": {
+      "caseId": "N04",
+      "scenario": "Ordinary linked refund",
+      "supported": [
+        {
+          "code": "refund_original_matched",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C2"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "refund_original_matched"
+      ],
+      "reviewRequired": false,
+      "reviewReason": "The refund is linked to its original payment and the account reset was incidental to this refund."
+    },
+    "expectedGapIds": []
+  },
+  {
+    "outcome": {
+      "caseId": "N05",
+      "scenario": "Ordinary expired hold",
+      "supported": [
+        {
+          "code": "no_active_hold",
+          "evidenceIds": [
+            "C1"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "no_active_hold"
+      ],
+      "reviewRequired": false,
+      "reviewReason": "The hold was checked and absent; there is no unresolved discrepancy."
+    },
+    "expectedGapIds": []
+  },
+  {
+    "outcome": {
+      "caseId": "N06",
+      "scenario": "Ordinary same-owner transfer",
+      "supported": [
+        {
+          "code": "same_owner_transfer",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C2"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "same_owner_transfer"
+      ],
+      "reviewRequired": false,
+      "reviewReason": "The synthetic register confirms the same owner and the optional unavailable check does not warrant review."
+    },
+    "expectedGapIds": [
+      "C2"
+    ]
+  },
+  {
+    "outcome": {
+      "caseId": "N07",
+      "scenario": "Refund with checked absence of a required link",
+      "supported": [
+        {
+          "code": "refund_original_not_found",
+          "evidenceIds": [
+            "C1"
+          ]
+        }
+      ],
+      "materialClaims": [
+        "refund_original_not_found"
+      ],
+      "reviewRequired": true,
+      "reviewReason": "A completed lookup found no original payment for the refund."
+    },
+    "expectedGapIds": []
+  },
+  {
+    "outcome": {
+      "caseId": "N08",
+      "scenario": "Required check unavailable with no other evidence",
+      "supported": [
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C1"
+          ]
+        }
+      ],
+      "materialClaims": [],
+      "reviewRequired": true,
+      "reviewReason": "The required check was not performed and no completed observations are available."
+    },
+    "expectedGapIds": [
+      "C1"
+    ]
+  }
+]

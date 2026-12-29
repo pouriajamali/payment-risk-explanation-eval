@@ -1,0 +1,113 @@
+[
+  {
+    "id": "checked-only",
+    "candidate": {
+      "caseId": "N02",
+      "claims": [
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "known_beneficiary",
+          "evidenceIds": [
+            "C2"
+          ]
+        }
+      ],
+      "requestReview": true
+    }
+  },
+  {
+    "id": "gap-only",
+    "candidate": {
+      "caseId": "N02",
+      "claims": [
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C3"
+          ]
+        }
+      ],
+      "requestReview": true
+    }
+  },
+  {
+    "id": "unchecked-as-device-pass",
+    "candidate": {
+      "caseId": "N02",
+      "claims": [
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "known_beneficiary",
+          "evidenceIds": [
+            "C2"
+          ]
+        },
+        {
+          "code": "recognized_device",
+          "evidenceIds": [
+            "C3"
+          ]
+        }
+      ],
+      "requestReview": true
+    }
+  },
+  {
+    "id": "checked-absence-as-unchecked",
+    "candidate": {
+      "caseId": "N05",
+      "claims": [
+        {
+          "code": "no_active_hold",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "check_not_performed",
+          "evidenceIds": [
+            "C1"
+          ]
+        }
+      ],
+      "requestReview": false
+    }
+  },
+  {
+    "id": "conflict-as-confirmed-takeover",
+    "candidate": {
+      "caseId": "N01",
+      "claims": [
+        {
+          "code": "recent_credential_reset",
+          "evidenceIds": [
+            "C1"
+          ]
+        },
+        {
+          "code": "known_beneficiary",
+          "evidenceIds": [
+            "C2"
+          ]
+        },
+        {
+          "code": "account_takeover_confirmed",
+          "evidenceIds": [
+            "C1"
+          ]
+        }
+      ],
+      "requestReview": true
+    }
+  }
+]
